@@ -1,0 +1,56 @@
+{
+  "owner_id": "S101",
+  "month": "2026-12",
+  "allowance": 1500.0,
+  "mode": "StudentBudgetTracker",
+  "transactions": [
+    {
+      "description": "Groceries",
+      "category": "Food",
+      "type": "Expense",
+      "amount": 320.0
+    },
+    {
+      "description": "Tutoring",
+      "category": "Other",
+      "type": "Income",
+      "amount": 400.0
+    },
+    {
+      "description": "Gym",
+      "category": "Other",
+      "type": "Expense",
+      "amount": 50.0
+    },
+    {
+      "description": "Metro card",
+      "category": "Transport",
+      "type": "Expense",
+      "amount": 150.0
+    },
+    {
+      "description": "Phone bill",
+      "category": "Bills",
+      "type": "Expense",
+      "amount": 200.0
+    },
+    {
+      "description": "Shoes",
+      "category": "Shopping",
+      "type": "Expense",
+      "amount": 280.0
+    },
+    {
+      "description": "Lunch",
+      "category": "Food",
+      "type": "Expense",
+      "amount": 180.0
+    }
+  ],
+  "totals": {
+    "funds": 1900.0,
+    "expenses": 1180.0,
+    "balance": 720.0,
+    "status": "On track"
+  }
+}

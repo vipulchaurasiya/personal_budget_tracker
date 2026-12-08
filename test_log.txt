@@ -1,0 +1,25 @@
+ID   | Test                                                | Expected                                                    | Actual                                                      | Result
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+T1   | Normal: allowance 1000, spend 200 + 100             | expenses 300.00 | balance 700.00 | On track                 | expenses 300.00 | balance 700.00 | On track                 | PASS
+T2   | Boundary: spend 799.99 of 1000 (just below 80%)     | On track                                                    | On track                                                    | PASS
+T3   | Boundary: spend exactly 800 of 1000 (80%)           | WARNING: 80.0% of your funds used                           | WARNING: 80.0% of your funds used                           | PASS
+T4   | Boundary: spend exactly 1000 of 1000 (100%)         | WARNING: 100.0% of your funds used | balance 0.00           | WARNING: 100.0% of your funds used | balance 0.00           | PASS
+T5   | Boundary: spend 1000.01 of 1000                     | OVER BUDGET by AED 0.01                                     | OVER BUDGET by AED 0.01                                     | PASS
+T6   | Income 500 added, spend 1200 (funds 1500)           | funds 1500.00 | balance 300.00 | WARNING: 80.0% of your funds used| funds 1500.00 | balance 300.00 | WARNING: 80.0% of your funds used| PASS
+T7   | Override: spend 900 of 1000 in base vs student class| base: On track | student: WARNING: 90.0% of your funds used | base: On track | student: WARNING: 90.0% of your funds used | PASS
+T8   | Category totals ignore income and add repeats       | {'Food': 75.5, 'Transport': 20.0}                           | {'Food': 75.5, 'Transport': 20.0}                           | PASS
+T9a  | Invalid price 'fifty' (ValueError caught)           | Enter a numeric amount. | transactions in list: 0           | Enter a numeric amount. | transactions in list: 0           | PASS
+T9b  | Corrected price '50' (retry)                        | transactions in list: 1 | expenses 50.00                    | transactions in list: 1 | expenses 50.00                    | PASS
+T10a | Invalid amount '0'                                  | Enter a valid amount greater than zero.                     | Enter a valid amount greater than zero.                     | PASS
+T10b | Invalid amount '-5'                                 | Enter a valid amount greater than zero.                     | Enter a valid amount greater than zero.                     | PASS
+T10c | Invalid amount 'nan'                                | Enter a valid amount greater than zero.                     | Enter a valid amount greater than zero.                     | PASS
+T10d | Invalid amount 'inf'                                | Enter a valid amount greater than zero.                     | Enter a valid amount greater than zero.                     | PASS
+T10e | Invalid amount ''                                   | Enter a numeric amount.                                     | Enter a numeric amount.                                     | PASS
+T10f | Blank description                                   | Enter a description.                                        | Enter a description.                                        | PASS
+T10g | Month input 'December'                              | Enter the month as YYYY-MM, for example 2026-12.            | Enter the month as YYYY-MM, for example 2026-12.            | PASS
+T10h | Month input '2026-13'                               | Enter the month as YYYY-MM, for example 2026-12.            | Enter the month as YYYY-MM, for example 2026-12.            | PASS
+T10i | Month input '2026-12'                               | 2026-12                                                     | 2026-12                                                     | PASS
+T11  | Save, restart Python, load by ID                    | 2 1900.00 1580.00                                           | 2 1900.00 1580.00                                           | PASS
+T12  | Load an ID that does not exist                      | No saved budget found for ID NOPE_2026-01.                  | No saved budget found for ID NOPE_2026-01.                  | PASS
+
+21 of 21 tests passed.
